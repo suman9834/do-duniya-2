@@ -1,0 +1,21 @@
+{
+  "id": "./",
+  "name": "Do Duniya 2 — Neon Arena",
+  "short_name": "Do Duniya 2",
+  "description": "A dual-world neon arcade survival game.",
+  "lang": "en",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#070a14",
+  "theme_color": "#080b18",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
