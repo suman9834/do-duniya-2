@@ -1,0 +1,620 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Do Duniya 2 — Neon Arena</title>
+<meta name="description" content="Do Duniya 2: Neon Arena — a fast, dual-world arcade challenge. Play solo or with a friend, collect matching energy orbs and survive the arena.">
+<meta name="theme-color" content="#080b18">
+<meta name="application-name" content="Do Duniya 2">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Do Duniya 2">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon.svg">
+<meta name="claude:search" content="Do Duniya 2 is a browser arcade game where you steer two mirrored balls, blue and red, at the same time. Collect coins of your ball's colour, dodge bouncing black hazards, build combos and grab shield, slow-motion and bomb power-ups. Works with keyboard, touch drag and on-screen arrows, and has Start and Stop buttons. Purple chaser hazards appear from level 3, the background colour shifts with each level, and an extra life is earned every 25 points. Dark neon look, similar to a mirror-control dodge game.">
+<style>
+:root{color-scheme:dark;--bg:#070a14;--panel:#10172a;--line:#263654;--text:#edf4ff;--muted:#91a3c2;--cyan:#51e5ff;--pink:#ff5c9a;--gold:#ffd166;box-sizing:border-box}
+*{box-sizing:border-box}html{min-height:100%;background:var(--bg)}body{margin:0;min-height:100vh;padding:18px 12px 32px;background:radial-gradient(ellipse at 50% -10%,#1c2c55 0%,#0a1022 42%,#070a14 78%);color:var(--text);font-family:Inter,ui-sans-serif,system-ui,Segoe UI,Arial;text-align:center;display:flex;flex-direction:column;align-items:center;gap:10px;user-select:none;-webkit-tap-highlight-color:transparent}
+header{width:min(96vw,760px);display:flex;align-items:center;justify-content:space-between;gap:12px;text-align:left;margin-bottom:2px}.brand{display:flex;align-items:center;gap:10px}.brand-mark{width:42px;height:42px;border-radius:14px;display:grid;place-items:center;background:linear-gradient(135deg,#54e7ff,#a855f7 55%,#ff5c9a);box-shadow:0 0 28px #5a9cff55;font-size:22px}.brand h1{font-size:clamp(18px,4vw,25px);letter-spacing:.04em;margin:0;font-weight:900}.brand small{display:block;margin:2px 0 0;color:var(--muted);font-size:10px;letter-spacing:.2em;text-transform:uppercase}.wallet{border:1px solid #3b4b6c;background:#111b31;border-radius:999px;padding:8px 13px;font-weight:800;color:var(--gold);white-space:nowrap}
+.tagline{margin:0;color:#a9b9d5;font-size:13px}.game-shell{width:min(96vw,760px);padding:12px;border:1px solid #2b3c5c;border-radius:24px;background:linear-gradient(145deg,#111a30dd,#0a1020ee);box-shadow:0 22px 70px #0008,0 0 35px #337dff12}.hud{display:grid;grid-template-columns:repeat(4,1fr) auto auto;gap:7px;margin-bottom:10px}.stat{min-width:0;padding:8px 6px;border:1px solid #263755;border-radius:12px;background:#0b1325;text-align:center}.stat span{display:block;color:var(--muted);font-size:9px;letter-spacing:.12em;text-transform:uppercase}.stat b{font-size:17px}.hud button,.tool-btn{border:1px solid #314363;background:#18243b;color:#e8f2ff;border-radius:12px;padding:8px 11px;font-size:15px;cursor:pointer}.hud button:hover,.tool-btn:hover{border-color:var(--cyan);filter:brightness(1.13)}canvas{display:block;width:min(100%,620px);height:auto;aspect-ratio:1;margin:0 auto;border:1px solid #40567b;border-radius:17px;background:#111827;touch-action:none;box-shadow:0 0 36px #368dff16}.game-actions{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px;margin:12px 0 3px}.primary{border:0;border-radius:13px;padding:12px 28px;background:linear-gradient(100deg,#45dfff,#9c7bff);color:#07101e;font-size:15px;font-weight:950;letter-spacing:.04em;box-shadow:0 7px 24px #4aaaff35;cursor:pointer}.primary:active{transform:translateY(1px)}.tool-btn{font-size:12px;font-weight:750}.extras{width:min(96vw,760px);display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}.extras button{padding:11px 6px;border:1px solid #263956;border-radius:13px;background:linear-gradient(145deg,#111c32,#0c1426);color:#dceaff;font-size:12px;font-weight:750;cursor:pointer}.extras button:hover{border-color:#65dfff;transform:translateY(-1px)}.info-panel{width:min(96vw,720px);margin:2px auto;padding:16px;text-align:left;border:1px solid #33496c;border-radius:16px;background:#101a30;color:var(--text);font-size:13px;line-height:1.6;box-shadow:0 12px 36px #0005}.info-panel h3{margin:0 0 8px;color:#8eeaff;font-size:17px}.info-panel button{float:right;border:0;border-radius:8px;background:#243653;color:white;padding:4px 9px;cursor:pointer}.info-panel p{margin:7px 0}.info-panel .store-item{display:flex;align-items:center;justify-content:space-between;gap:8px;border-top:1px solid #283956;padding:9px 0}.info-panel .store-item button{float:none;background:#234a65;color:#bff5ff;font-weight:800}.info-panel .store-item button:disabled{opacity:.45}.control-labels{width:min(96vw,620px);display:flex;justify-content:space-between;margin-top:9px;font-size:10px;color:#8196b8}.pad-wrap{width:min(96vw,620px);display:flex;justify-content:space-around;gap:20px}.pad{display:grid;grid-template-columns:repeat(3,48px);gap:5px;margin-top:5px;justify-content:center}.pad button{height:42px;font-size:18px;border:1px solid #304567;border-radius:11px;background:#15223a;color:#dff7ff;touch-action:none}.pad button:active{background:#28557a}.pad2{margin-top:5px}small{color:var(--muted)}.fineprint{width:min(96vw,720px);color:#7285a5;font-size:10px;line-height:1.5;margin-top:4px}.hidden{display:none!important}details.info-panel summary{outline-offset:4px}button:focus-visible,summary:focus-visible{outline:2px solid var(--cyan);outline-offset:3px}
+@media(max-width:520px){body{padding:12px 7px 22px;gap:8px}.game-shell{padding:8px;border-radius:18px}.hud{grid-template-columns:repeat(4,1fr) auto auto;gap:4px}.stat{padding:6px 2px}.stat b{font-size:14px}.hud button{padding:5px 7px}.extras{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}.extras button{padding:10px 4px}.pad{grid-template-columns:repeat(3,43px)}.pad button{height:39px}.wallet{font-size:12px;padding:7px 10px}}
+</style>
+</head>
+<body>
+<header><div class="brand"><div class="brand-mark">🌗</div><div><h1>DO DUNIYA 2</h1><small>NEON ARENA · ARCADE EDITION</small></div></div><div class="wallet">🪙 <b id="coinWallet">0</b></div></header>
+<p class="tagline">Two worlds. One mind. Can you survive both?</p>
+<section class="game-shell">
+<div id="hud" class="hud">
+  <span class="stat"><span>Score</span><b id="score">0</b></span>
+  <span class="stat"><span>Level</span><b id="level">1</b></span>
+  <span id="lives" class="stat"><span>Lives</span><b>❤️❤️❤️</b></span>
+  <span class="stat"><span>Best</span><b id="best">0</b></span>
+  <button id="bp" aria-label="Pause">⏸</button>
+  <button id="bm" aria-label="Sound">🔊</button>
+</div>
+<canvas id="c" width="480" height="480"></canvas>
+<small>P1: WASD · P2: Arrow keys · Mobile: use the two control pads · Pause: P · Sound: M</small>
+<div class="game-actions"><button id="bs" class="primary">▶ PLAY NOW</button><button id="shareBtn" class="tool-btn">↗ SHARE SCORE</button><button id="profileBtn" class="tool-btn">👤 PROFILE</button><button id="installBtn" class="tool-btn" hidden>⬇ INSTALL</button></div>
+</section>
+<div class="extras">
+  <button id="modeBtn">👥 2 Player: ON</button>
+  <button id="skinBtn">🎨 Skins</button>
+  <button id="mapBtn">🌌 Maps</button>
+  <button id="missionBtn">🎯 Missions</button>
+  <button id="boardBtn">🏆 Leaderboard</button>
+  <button id="rewardBtn">🎁 Daily Reward</button>
+<button id="storeBtn">🛍️ Orb Store</button>
+</div>
+<div id="infoPanel" class="info-panel" hidden></div>
+<div class="control-labels"><span>P1 · WASD / LEFT PAD</span><span>P2 · ARROWS / RIGHT PAD</span></div>
+<div class="pad-wrap"><div class="pad">
+  <span></span><button data-k="up">▲</button><span></span>
+  <button data-k="left">◀</button><button data-k="down">▼</button><button data-k="right">▶</button>
+</div><div class="pad pad2">
+  <span></span><button data-k2="up">▲</button><span></span>
+  <button data-k2="left">◀</button><button data-k2="down">▼</button><button data-k2="right">▶</button>
+</div></div>
+<details class="info-panel" style="width:min(96vw,720px);text-align:left">
+  <summary style="cursor:pointer;color:#8eeaff;font-weight:800">Privacy & Game Information</summary>
+  <p>This release stores your player name, best score, coins, achievements and daily reward date in this browser's local storage. The game does not currently create an online account or send scores to a server.</p>
+  <p>Clearing browser data may erase local progress. Global rankings, cloud saves, purchases and advertisements are not enabled in this release.</p>
+  <p>Support/contact: add your public support email here before publishing.</p>
+</details>
+<p class="fineprint">Do Duniya 2 · Free-to-play arcade prototype · Local progress only · No ads or real-money purchases enabled.</p>
+
+<script>
+const cv = document.getElementById('c'), ctx = cv.getContext('2d');
+const W = 480, H = 480, R = 12, SPEED = 3.2, MAX_HAZ = 14;
+const DPR = Math.min(window.devicePixelRatio || 1, 2);
+cv.width = W * DPR; cv.height = H * DPR;
+const keys = {up:0, down:0, left:0, right:0};
+const keys2 = {up:0, down:0, left:0, right:0};
+let twoPlayer = true, touch = null, touch2 = null;
+let skinIndex = 0, mapIndex = 0;
+const skins = [
+  {a:'#4aa8ff',b:'#ff5c5c',name:'Classic'},
+  {a:'#ff8c00',b:'#ffe066',name:'Fire & Gold'},
+  {a:'#7df9ff',b:'#b388ff',name:'Cyber Ice'},
+  {a:'#39ff88',b:'#ff4fd8',name:'Neon'},
+  {a:'#ffffff',b:'#aaaaaa',name:'Ghost'}
+];
+const maps = [
+  {name:'Neon Grid',hue:250},
+  {name:'Ocean',hue:195},
+  {name:'Sunset',hue:15},
+  {name:'Galaxy',hue:285},
+  {name:'Matrix',hue:125}
+];
+let state = 'menu', overAt = 0;
+let A, B, coinA, coinB, hazards = [], particles = [], floaters = [], powerup;
+let boss = null, lasers = [], laserClock = 0, runFrames = 0;
+let missionCoins = 0, bossDefeats = 0;
+let score = 0, lives = 3, level = 1, combo = 1, comboTimer = 0;
+let invuln = 0, shieldT = 0, slowT = 0, powerTimer = 600, frame = 0, shake = 0, nextLife = 25;
+let trailA = [], trailB = [];
+let best = 0, soundOn = true, audio = null;
+let achievements = [];
+let leaderboard = [];
+let rewardDay = '', rewardStreak = 0;
+let coins = 0, playerName = 'Player One', ownedSkins = [0];
+try {
+  achievements = JSON.parse(localStorage.getItem('dd2_achievements') || '[]');
+  leaderboard = JSON.parse(localStorage.getItem('dd2_leaderboard') || '[]');
+  rewardDay = localStorage.getItem('dd2_reward_day') || '';
+  rewardStreak = +(localStorage.getItem('dd2_reward_streak') || 0);
+  coins = +(localStorage.getItem('dd2_coins') || 0);
+  playerName = localStorage.getItem('dd2_player_name') || 'Player One';
+  ownedSkins = JSON.parse(localStorage.getItem('dd2_owned_skins') || '[0]');
+} catch(e) {}
+try { best = +localStorage.getItem('dd2_best') || 0; } catch (e) {}
+const $ = id => document.getElementById(id);
+$('best').textContent = best;
+$('coinWallet').textContent = coins;
+$('modeBtn').textContent = twoPlayer ? '👥 2 Player: ON' : '🎮 2 Player: OFF';
+
+function beep(freq, dur = 0.1, type = 'sine', vol = 0.08) {
+  if (!soundOn) return;
+  try {
+    audio = audio || new (window.AudioContext || window.webkitAudioContext)();
+    if (audio.state === 'suspended') audio.resume();
+    const o = audio.createOscillator(), g = audio.createGain();
+    o.type = type; o.frequency.value = freq; g.gain.value = vol;
+    o.connect(g); g.connect(audio.destination);
+    o.start(); g.gain.exponentialRampToValueAtTime(0.0001, audio.currentTime + dur);
+    o.stop(audio.currentTime + dur);
+  } catch (e) {}
+}
+function toggleSound() { soundOn = !soundOn; $('bm').textContent = soundOn ? '🔊' : '🔇'; }
+
+const p1map = {w:'up',W:'up',s:'down',S:'down',a:'left',A:'left',d:'right',D:'right'};
+const p2map = {ArrowUp:'up',ArrowDown:'down',ArrowLeft:'left',ArrowRight:'right'};
+addEventListener('keydown', e => {
+  if (p1map[e.key]) { keys[p1map[e.key]] = 1; e.preventDefault(); }
+  if (p2map[e.key]) { keys2[p2map[e.key]] = 1; e.preventDefault(); }
+  if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); if (!e.repeat) primary(); }
+  if (e.key === 'p' || e.key === 'P') togglePause();
+  if (e.key === 'm' || e.key === 'M') toggleSound();
+});
+addEventListener('keyup', e => {
+  if (p1map[e.key]) keys[p1map[e.key]] = 0;
+  if (p2map[e.key]) keys2[p2map[e.key]] = 0;
+});
+addEventListener('blur', () => {
+  for (const k in keys) keys[k] = 0;
+  for (const k in keys2) keys2[k] = 0;
+  touch = touch2 = null;
+  if (state === 'play') state = 'pause';
+});
+document.addEventListener('visibilitychange', () => { if (document.hidden && state === 'play') state = 'pause'; });
+
+function primary() {
+  if (state === 'menu') startGame();
+  else if (state === 'over' && performance.now() - overAt > 500) startGame();
+  else if (state === 'pause') state = 'play';
+}
+function togglePause() {
+  if (state === 'play') state = 'pause';
+  else if (state === 'pause') state = 'play';
+}
+$('bp').onclick = e => { e.currentTarget.blur(); togglePause(); };
+$('bm').onclick = e => { e.currentTarget.blur(); toggleSound(); };
+$('bs').onclick = e => {
+  e.currentTarget.blur();
+  if (state === 'play') state = 'pause';
+  else if (state === 'pause') state = 'play';
+  else startGame();
+};
+
+document.querySelectorAll('.pad button').forEach(b => {
+  const k = b.dataset.k;
+  b.addEventListener('pointerdown', () => { keys[k] = 1; primary(); });
+  ['pointerup','pointerleave','pointercancel'].forEach(ev => b.addEventListener(ev, () => keys[k] = 0));
+});
+document.querySelectorAll('.pad2 button').forEach(b => {
+  const k = b.dataset.k2;
+  b.addEventListener('pointerdown', e => { e.preventDefault(); keys2[k] = 1; primary(); });
+  ['pointerup','pointerleave','pointercancel'].forEach(ev => b.addEventListener(ev, () => keys2[k] = 0));
+});
+
+// drag-to-steer on the canvas
+let tOrigin = null;
+cv.addEventListener('pointerdown', e => {
+  cv.setPointerCapture(e.pointerId);
+  tOrigin = {x: e.clientX, y: e.clientY}; touch = {x: 0, y: 0};
+  primary();
+});
+cv.addEventListener('pointermove', e => {
+  if (!tOrigin) return;
+  const dx = e.clientX - tOrigin.x, dy = e.clientY - tOrigin.y, d = Math.hypot(dx, dy);
+  if (d < 8) { touch = {x: 0, y: 0}; return; }
+  const m = Math.min(d / 40, 1);
+  touch = {x: dx / d * m, y: dy / d * m};
+  if (d > 70) { tOrigin.x = e.clientX - dx / d * 70; tOrigin.y = e.clientY - dy / d * 70; }
+});
+['pointerup','pointercancel'].forEach(ev => cv.addEventListener(ev, () => { tOrigin = null; touch = null; }));
+
+const rnd = (a, b) => Math.random() * (b - a) + a;
+const dist = (p, q) => Math.hypot(p.x - q.x, p.y - q.y);
+function randPos(avoid = []) {
+  let p, n = 0;
+  do {
+    p = {x: rnd(25, W - 25), y: rnd(25, H - 25)};
+    n++;
+  } while (n < 40 && (hazards.some(h => dist(h, p) < 60) || avoid.some(o => dist(o, p) < 90)));
+  return p;
+}
+
+function addHazard() {
+  if (hazards.length >= MAX_HAZ) return;
+  let h, n = 0;
+  do {
+    const ang = rnd(0, Math.PI * 2);
+    h = {x: rnd(20, W - 20), y: rnd(20, H - 20), ux: Math.cos(ang), uy: Math.sin(ang), r: 12, seek: level >= 3 && Math.random() < 0.3};
+    n++;
+  } while ((dist(h, A) < 120 || dist(h, B) < 120) && n < 50);
+  hazards.push(h);
+}
+const hazSpeed = () => Math.min(1.3 + level * 0.2, 3.6);
+const targetHazards = () => Math.min(MAX_HAZ, level + Math.floor(score / 8));
+
+function startGame() {
+  A = {x: 120, y: 240}; B = {x: 360, y: 240};
+  hazards = []; particles = []; floaters = []; trailA = []; trailB = []; powerup = null;
+  boss = null; lasers = []; laserClock = 0; runFrames = 0; missionCoins = 0; bossDefeats = 0;
+  score = 0; lives = 3; level = 1; combo = 1; comboTimer = 0;
+  invuln = 0; shieldT = 0; slowT = 0; powerTimer = 600; shake = 0; nextLife = 25;
+  coinA = randPos([A, B]); coinB = randPos([A, B, coinA]);
+  state = 'play';
+  addHazard();
+  updateHUD();
+}
+
+function updateHUD() {
+  $('score').textContent = score;
+  $('level').textContent = level;
+  $('lives').querySelector('b').textContent = '❤️'.repeat(Math.max(lives, 0)) || '💀';
+  $('best').textContent = best;
+  $('coinWallet').textContent = coins;
+  $('modeBtn').textContent = twoPlayer ? '👥 2 Player: ON' : '🎮 2 Player: OFF';
+}
+
+function burst(x, y, color, n = 14) {
+  for (let i = 0; i < n; i++) {
+    const a = rnd(0, 6.28), s = rnd(1, 4);
+    particles.push({x, y, vx: Math.cos(a) * s, vy: Math.sin(a) * s, life: 30, color});
+  }
+}
+const clamp = v => Math.max(R, Math.min(W - R, v));
+
+function gain(color, coin) {
+  missionCoins++;
+  score += combo;
+  burst(coin.x, coin.y, color);
+  floaters.push({x: coin.x, y: coin.y, t: 40, txt: '+' + combo});
+  combo = Math.min(combo + 1, 5);
+  comboTimer = 150;
+  beep(500 + combo * 100, 0.1, 'triangle');
+  const nl = Math.floor(score / 12) + 1;
+  if (nl > level) {
+    level = nl; beep(900, 0.3, 'square');
+    floaters.push({x: W / 2, y: 70, t: 70, txt: 'LEVEL ' + level});
+    if (level % 5 === 0) {
+      const hp = 5 + Math.floor(level / 5) * 2;
+      boss = {x:W/2,y:85,r:27,hp,maxHp:hp,vx:2.1 + level*0.04};
+      floaters.push({x:W/2,y:115,t:100,txt:'⚠ BOSS INCOMING'});
+    }
+  }
+  while (hazards.length < targetHazards()) addHazard();
+  if (score >= nextLife) {
+    nextLife += 25;
+    if (lives < 5) { lives++; floaters.push({x: W / 2, y: 100, t: 70, txt: 'EXTRA LIFE ❤️'}); beep(1100, 0.3, 'triangle'); }
+  }
+  updateHUD();
+}
+
+function hit() {
+  if (invuln > 0 || shieldT > 0) return;
+  lives--; invuln = 90; shake = 15; combo = 1;
+  burst(A.x, A.y, '#fff', 10); burst(B.x, B.y, '#fff', 10);
+  beep(150, 0.3, 'sawtooth', 0.12);
+  try { navigator.vibrate && navigator.vibrate(60); } catch (e) {}
+  if (lives <= 0) {
+    state = 'over'; overAt = performance.now();
+    const earned = Math.max(1, Math.floor(score / 5)); coins += earned;
+    try { localStorage.setItem('dd2_coins', String(coins)); } catch(e) {}
+    saveRun();
+    if (score > best) {
+      best = score;
+      try { localStorage.setItem('dd2_best', best); } catch (e) {}
+    }
+  }
+  updateHUD();
+}
+
+function update() {
+  frame++;
+  if (state !== 'play') return;
+  runFrames++;
+  let dx = keys.right - keys.left, dy = keys.down - keys.up;
+  let dx2 = keys2.right - keys2.left, dy2 = keys2.down - keys2.up;
+  if (dx && dy) { dx *= 0.7071; dy *= 0.7071; }
+  if (dx2 && dy2) { dx2 *= 0.7071; dy2 *= 0.7071; }
+  if (touch) { dx = touch.x; dy = touch.y; }
+  if (touch2) { dx2 = touch2.x; dy2 = touch2.y; }
+  A.x = clamp(A.x + dx * SPEED); A.y = clamp(A.y + dy * SPEED);
+  if (twoPlayer) {
+    B.x = clamp(B.x + dx2 * SPEED); B.y = clamp(B.y + dy2 * SPEED);
+  } else {
+    B.x = clamp(B.x - dx * SPEED); B.y = clamp(B.y - dy * SPEED);
+  }
+  trailA.push({x: A.x, y: A.y}); trailB.push({x: B.x, y: B.y});
+  if (trailA.length > 12) { trailA.shift(); trailB.shift(); }
+
+  if (invuln > 0) invuln--;
+  if (shieldT > 0) shieldT--;
+  if (slowT > 0) slowT--;
+  if (comboTimer > 0) { comboTimer--; if (comboTimer === 0) combo = 1; }
+  if (shake > 0) shake--;
+
+  const sp = hazSpeed() * (slowT > 0 ? 0.4 : 1);
+  for (const h of hazards) {
+    if (h.seek) {
+      const t = dist(h, A) < dist(h, B) ? A : B, d = dist(h, t) || 1;
+      h.ux += (t.x - h.x) / d * 0.02; h.uy += (t.y - h.y) / d * 0.02;
+      const m = Math.hypot(h.ux, h.uy); h.ux /= m; h.uy /= m;
+    }
+    const s2 = h.seek ? sp * 0.85 : sp;
+    h.x += h.ux * s2; h.y += h.uy * s2;
+    if (h.x < h.r || h.x > W - h.r) { h.ux *= -1; h.x = Math.max(h.r, Math.min(W - h.r, h.x)); }
+    if (h.y < h.r || h.y > H - h.r) { h.uy *= -1; h.y = Math.max(h.r, Math.min(H - h.r, h.y)); }
+    if (dist(h, A) < h.r + R - 2 || dist(h, B) < h.r + R - 2) hit();
+    if (state !== 'play') return;
+  }
+
+  // Laser traps warn visibly before becoming dangerous.
+  laserClock++;
+  if (laserClock > 430 && lasers.length < 2) {
+    lasers.push({vertical:Math.random()<0.5,pos:rnd(65,415),warn:90,active:70});
+    laserClock = 0;
+  }
+  lasers = lasers.filter(l => l.active > 0);
+  for (const l of lasers) {
+    if (l.warn > 0) l.warn--;
+    else {
+      l.active--;
+      const hitA = l.vertical ? Math.abs(A.x-l.pos)<8 : Math.abs(A.y-l.pos)<8;
+      const hitB = l.vertical ? Math.abs(B.x-l.pos)<8 : Math.abs(B.y-l.pos)<8;
+      if (hitA || hitB) hit();
+    }
+  }
+  if (boss) {
+    boss.x += boss.vx;
+    if (boss.x < 45 || boss.x > W-45) boss.vx *= -1;
+    if (dist(A,boss) < R+boss.r || (twoPlayer && dist(B,boss) < R+boss.r)) {
+      boss.hp--;
+      invuln = Math.max(invuln, 25);
+      burst(boss.x,boss.y,'#d36cff',9);
+      if (boss.hp <= 0) {
+        burst(boss.x,boss.y,'#ffd34d',36);
+        floaters.push({x:boss.x,y:boss.y,t:90,txt:'BOSS DEFEATED! +10'});
+        bossDefeats++; score += 10; boss = null;
+        beep(1200,0.4,'triangle');
+      }
+    }
+  }
+
+  if (dist(A, coinA) < R + 9) { gain('#4aa8ff', coinA); coinA = randPos([A, B, coinB]); }
+  if (dist(B, coinB) < R + 9) { gain('#ff5c5c', coinB); coinB = randPos([A, B, coinA]); }
+
+  powerTimer--;
+  if (powerTimer <= 0 && !powerup) {
+    const types = ['shield', 'slow', 'bomb'];
+    powerup = {...randPos([A, B]), type: types[Math.floor(Math.random() * 3)], life: 420};
+    powerTimer = 700;
+  }
+  if (powerup) {
+    powerup.life--;
+    if (powerup.life <= 0) powerup = null;
+    else if (dist(A, powerup) < R + 10 || dist(B, powerup) < R + 10) {
+      const p = powerup;
+      if (p.type === 'shield') { shieldT = 300; floaters.push({x: p.x, y: p.y, t: 50, txt: 'SHIELD'}); }
+      else if (p.type === 'slow') { slowT = 300; floaters.push({x: p.x, y: p.y, t: 50, txt: 'SLOW-MO'}); }
+      else {
+        const keep = Math.max(1, Math.ceil(hazards.length / 2));
+        hazards.slice(keep).forEach(h => burst(h.x, h.y, '#ffd34d', 8));
+        hazards = hazards.slice(0, keep);
+        floaters.push({x: p.x, y: p.y, t: 50, txt: 'BOMB!'});
+      }
+      burst(p.x, p.y, '#ffd34d', 18);
+      beep(800, 0.25, 'sine');
+      powerup = null;
+    }
+  }
+
+  particles.forEach(p => { p.x += p.vx; p.y += p.vy; p.life--; });
+  particles = particles.filter(p => p.life > 0);
+  floaters.forEach(f => { f.y -= 0.6; f.t--; });
+  floaters = floaters.filter(f => f.t > 0);
+}
+
+function circle(o, r, color, alpha = 1) {
+  ctx.globalAlpha = alpha;
+  ctx.beginPath(); ctx.arc(o.x, o.y, r, 0, 7); ctx.fillStyle = color; ctx.fill();
+  ctx.globalAlpha = 1;
+}
+function drawBall(o, color, trail) {
+  trail.forEach((t, i) => circle(t, R * (i / trail.length), color, 0.25));
+  if (invuln > 0 && Math.floor(frame / 5) % 2 === 0) return;
+  ctx.shadowColor = color; ctx.shadowBlur = 14;
+  circle(o, R, color);
+  ctx.shadowBlur = 0;
+  if (shieldT > 0) {
+    ctx.beginPath(); ctx.arc(o.x, o.y, R + 5, 0, 7);
+    ctx.strokeStyle = '#ffd34d'; ctx.lineWidth = 2; ctx.stroke();
+  }
+}
+function text(t, x, y, size, color = '#fff') {
+  ctx.fillStyle = color; ctx.textAlign = 'center'; ctx.font = 'bold ' + size + 'px Arial';
+  ctx.fillText(t, x, y);
+}
+
+function draw() {
+  const lbl = {menu: '▶ Start', play: '⏹ Stop', pause: '▶ Resume', over: '▶ Play again'}[state];
+  if ($('bs').textContent !== lbl) $('bs').textContent = lbl;
+  $('bp').textContent = state === 'pause' ? '▶' : '⏸';
+  ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+  ctx.clearRect(0, 0, W, H);
+  if (shake > 0) ctx.translate(rnd(-4, 4), rnd(-4, 4));
+
+  ctx.fillStyle = 'hsl(' + ((maps[mapIndex].hue + level * 9) % 360) + ',35%,13%)'; ctx.fillRect(-10, -10, W + 20, H + 20);
+  ctx.strokeStyle = 'rgba(255,255,255,0.05)'; ctx.lineWidth = 1;
+  ctx.beginPath();
+  for (let i = 40; i < W; i += 40) { ctx.moveTo(i, 0); ctx.lineTo(i, H); ctx.moveTo(0, i); ctx.lineTo(W, i); }
+  ctx.stroke();
+
+  if (state === 'menu') {
+    text('🌗 DO DUNIYA 2', W / 2, 140, 36);
+    text('Neeli goli seedhi chalti hai, laal ulti', W / 2, 190, 16, '#bbb');
+    text('Apne rang ke coin uthao, hazards se bacho', W / 2, 215, 16, '#bbb');
+    text('Combo se zyada points. S = shield, ⏱ = slow-mo, B = bomb', W / 2, 240, 15, '#bbb');
+    text('Level 3 ke baad baingani gole tumhara peecha karenge', W / 2, 262, 15, '#c77dff');
+    text('Har 25 points par extra life', W / 2, 282, 15, '#bbb');
+    if (best) text('Best score: ' + best, W / 2, 312, 18, '#fff');
+    text('Space / Enter / Tap karke shuru karo', W / 2, 360, 20, '#ffd34d');
+    return;
+  }
+
+  circle(coinA, 8, '#4aa8ff'); circle(coinA, 4, '#1c1c2b');
+  circle(coinB, 8, '#ff5c5c'); circle(coinB, 4, '#1c1c2b');
+  if (powerup) {
+    const pulse = 11 + Math.sin(frame / 6) * 2;
+    circle(powerup, pulse, '#ffd34d', powerup.life < 100 && frame % 10 < 5 ? 0.3 : 1);
+    text(powerup.type === 'shield' ? 'S' : powerup.type === 'slow' ? '⏱' : 'B', powerup.x, powerup.y + 5, 14, '#000');
+  }
+  hazards.forEach(h => {
+    circle(h, h.r, slowT > 0 ? '#335' : h.seek ? '#2a0a3a' : '#000');
+    ctx.strokeStyle = h.seek ? '#c77dff' : '#fff'; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.arc(h.x, h.y, h.r, 0, 7); ctx.stroke();
+  });
+  lasers.forEach(l => {
+    ctx.save();
+    ctx.strokeStyle = l.warn > 0 ? 'rgba(255,70,90,.65)' : '#ff1744';
+    ctx.lineWidth = l.warn > 0 ? 2 : 8;
+    ctx.shadowColor = '#ff1744'; ctx.shadowBlur = l.warn > 0 ? 5 : 18;
+    ctx.beginPath();
+    if (l.vertical) { ctx.moveTo(l.pos,0); ctx.lineTo(l.pos,H); }
+    else { ctx.moveTo(0,l.pos); ctx.lineTo(W,l.pos); }
+    ctx.stroke(); ctx.restore();
+  });
+  if (boss) {
+    circle(boss,boss.r,'#7b1fa2');
+    ctx.strokeStyle='#f3d5ff';ctx.lineWidth=3;ctx.beginPath();ctx.arc(boss.x,boss.y,boss.r,0,7);ctx.stroke();
+    text('BOSS '+boss.hp+'/'+boss.maxHp,boss.x,boss.y-boss.r-12,13,'#f3d5ff');
+  }
+  drawBall(A, skins[skinIndex].a, trailA); drawBall(B, skins[skinIndex].b, trailB);
+  particles.forEach(p => circle(p, 3, p.color, p.life / 30));
+  floaters.forEach(f => text(f.txt, f.x, f.y, 16, '#ffd34d'));
+
+  if (invuln > 60) { ctx.fillStyle = 'rgba(255,60,60,' + (invuln - 60) / 90 + ')'; ctx.fillRect(-10, -10, W + 20, H + 20); }
+  if (combo > 1) {
+    text('Combo x' + combo, W / 2, 24, 16, '#ffd34d');
+    ctx.fillStyle = '#ffd34d'; ctx.fillRect(W / 2 - 40, 32, 80 * comboTimer / 150, 4);
+  }
+  if (shieldT > 0) text('🛡 ' + Math.ceil(shieldT / 60) + 's', 40, 24, 14, '#ffd34d');
+  if (slowT > 0) text('⏱ ' + Math.ceil(slowT / 60) + 's', 440, 24, 14, '#9cf');
+
+  if (state === 'pause' || state === 'over') {
+    ctx.fillStyle = 'rgba(0,0,0,.7)'; ctx.fillRect(-10, -10, W + 20, H + 20);
+    if (state === 'pause') {
+      text('⏸ Paused', W / 2, H / 2 - 10, 28);
+      text('P / Space / Tap se resume karo', W / 2, H / 2 + 28, 16, '#ffd34d');
+    } else {
+      text('Game Over!', W / 2, H / 2 - 30, 34);
+      text('Score: ' + score + '   Level: ' + level + '   Best: ' + best, W / 2, H / 2 + 10, 20);
+      if (score >= best && score > 0) text('Naya record! 🎉', W / 2, H / 2 + 38, 16, '#ffd34d');
+      text('Space / Enter / Tap dobara khelne ke liye', W / 2, H / 2 + 70, 16, '#ffd34d');
+    }
+  }
+}
+
+
+function saveRun() {
+  try {
+    leaderboard.push({name:playerName,score,level,date:new Date().toLocaleDateString()});
+    leaderboard.sort((a,b)=>b.score-a.score);
+    leaderboard=leaderboard.slice(0,10);
+    localStorage.setItem('dd2_leaderboard',JSON.stringify(leaderboard));
+  } catch(e) {}
+  if (score>=10) unlockAchievement('collector','Coin Collector');
+  if (score>=50) unlockAchievement('halfCentury','50 Point Club');
+  if (runFrames>=3600) unlockAchievement('survivor','One Minute Survivor');
+  if (bossDefeats>0) unlockAchievement('bossSlayer','Boss Slayer');
+}
+function unlockAchievement(id,label) {
+  if (achievements.includes(id)) return;
+  achievements.push(id);
+  try { localStorage.setItem('dd2_achievements',JSON.stringify(achievements)); } catch(e) {}
+  floaters.push({x:W/2,y:145,t:100,txt:'🏅 '+label});
+}
+function panel(title,body) {
+  const p=$('infoPanel');
+  p.hidden=false;
+  p.innerHTML='<button id="closePanel">✕</button><h3>'+title+'</h3>'+body;
+  $('closePanel').onclick=()=>p.hidden=true;
+}
+$('modeBtn').onclick=()=>{
+  twoPlayer=!twoPlayer;
+  $('modeBtn').textContent=twoPlayer?'👥 2 Player: ON':'🎮 2 Player: OFF';
+  for(const k in keys) keys[k]=0;
+  for(const k in keys2) keys2[k]=0;
+};
+function openStore(){
+  const prices=[0,40,80,120,160];
+  const rows=skins.map((skin,i)=>'<div class="store-item"><span><b>'+skin.name+'</b><br><small>'+ (ownedSkins.includes(i)?'Owned':'🪙 '+prices[i]+' coins')+'</small></span><button data-buy-skin="'+i+'" '+(!ownedSkins.includes(i)&&coins<prices[i]?'disabled':'')+'>'+(skinIndex===i?'✓ EQUIPPED':ownedSkins.includes(i)?'EQUIP':'UNLOCK')+'</button></div>').join('');
+  panel('🛍️ ORB STORE · '+coins+' COINS',rows+'<p><small>Earn coins by playing and claiming daily rewards. Purchases are saved locally on this device.</small></p>');
+  document.querySelectorAll('[data-buy-skin]').forEach(btn=>btn.onclick=()=>{
+    const i=+btn.dataset.buySkin,price=prices[i];
+    if(!ownedSkins.includes(i)){if(coins<price)return;coins-=price;ownedSkins.push(i);}
+    skinIndex=i;try{localStorage.setItem('dd2_coins',String(coins));localStorage.setItem('dd2_owned_skins',JSON.stringify(ownedSkins));}catch(e){}
+    $('coinWallet').textContent=coins;openStore();
+  });
+}
+$('skinBtn').onclick=openStore;
+$('storeBtn').onclick=openStore;
+$('profileBtn').onclick=()=>{
+  const safe=String(playerName).replace(/[&<>"']/g,'');
+  panel('👤 PLAYER PROFILE','<p>Player name: <b>'+safe+'</b></p><p>Best score: <b>'+best+'</b> · Arena Coins: <b>'+coins+'</b></p><button id="editName" style="float:none">EDIT PLAYER NAME</button>');
+  $('editName').onclick=()=>{const n=prompt('Enter your player name (max 16 characters):',playerName);if(n&&n.trim()){playerName=n.trim().slice(0,16);try{localStorage.setItem('dd2_player_name',playerName)}catch(e){};$('profileBtn').click();}};
+};
+$('shareBtn').onclick=async()=>{
+  const msg='I scored '+best+' in Do Duniya 2: Neon Arena! Can you beat me?';
+  try{if(navigator.share)await navigator.share({title:'Do Duniya 2',text:msg});else if(navigator.clipboard){await navigator.clipboard.writeText(msg);panel('📣 SCORE COPIED','<p>'+msg+'</p>');}else panel('📣 SHARE SCORE','<p>'+msg+'</p>');}catch(e){}
+};
+$('mapBtn').onclick=()=>{
+  mapIndex=(mapIndex+1)%maps.length;
+  panel('🌌 New Maps','<p>Selected map: <b>'+maps[mapIndex].name+'</b></p><p>Background hue changes as you progress through levels.</p>');
+};
+$('missionBtn').onclick=()=>{
+  const tasks=[['Collect 10 coins',missionCoins,10],['Survive 60 seconds',Math.floor(runFrames/60),60],['Defeat a boss',bossDefeats,1]];
+  panel('🎯 Missions & Achievements',tasks.map(t=>'<p>'+t[0]+': <b>'+Math.min(t[1],t[2])+'/'+t[2]+'</b> '+(t[1]>=t[2]?'✅':'⏳')+'</p>').join('')+'<hr><b>Achievements:</b> '+(achievements.length?achievements.join(', '):'None unlocked yet'));
+};
+$('boardBtn').onclick=()=>{
+  const rows=leaderboard.length?leaderboard.map((r,i)=>'<p>#'+(i+1)+' · <b>'+String(r.name||'Player').replace(/[&<>\"']/g,'')+'</b> · '+r.score+' points · Level '+r.level+' · '+r.date+'</p>').join(''):'<p>No completed runs yet. Play a game to record your score.</p>';
+  panel('🏆 Local Leaderboard',rows+'<small>Stored on this device/browser. Global online leaderboard requires a server.</small>');
+};
+$('rewardBtn').onclick=()=>{
+  const now=new Date(),day=now.getFullYear()+'-'+(now.getMonth()+1)+'-'+now.getDate();
+  if(rewardDay===day){panel('🎁 Daily Reward','<p>Already claimed today. Come back tomorrow!</p><b>Streak: '+rewardStreak+' day(s)</b>');return;}
+  const prev=new Date(now);prev.setDate(prev.getDate()-1);
+  const yesterday=prev.getFullYear()+'-'+(prev.getMonth()+1)+'-'+prev.getDate();
+  rewardStreak=rewardDay===yesterday?rewardStreak+1:1;rewardDay=day;
+  coins+=25;
+  try{localStorage.setItem('dd2_reward_day',rewardDay);localStorage.setItem('dd2_reward_streak',String(rewardStreak));localStorage.setItem('dd2_coins',String(coins));}catch(e){}
+  updateHUD();
+  panel('🎉 Daily Reward','<p>🪙 +25 Arena Coins added to your wallet.</p><b>🔥 Streak: '+rewardStreak+' day(s)</b>');
+};
+
+
+
+// PWA installation: supported browsers expose the install prompt.
+let deferredInstallPrompt = null;
+const installBtn = $('installBtn');
+addEventListener('beforeinstallprompt', event => {
+  event.preventDefault();
+  deferredInstallPrompt = event;
+  installBtn.hidden = false;
+});
+installBtn.addEventListener('click', async () => {
+  if (!deferredInstallPrompt) {
+    panel('Install Do Duniya 2', '<p>In Chrome/Edge, open the browser menu and choose "Install app" or "Create shortcut". On iPhone/iPad, use Share → Add to Home Screen.</p>');
+    return;
+  }
+  deferredInstallPrompt.prompt();
+  await deferredInstallPrompt.userChoice;
+  deferredInstallPrompt = null;
+  installBtn.hidden = true;
+});
+addEventListener('appinstalled', () => {
+  installBtn.hidden = true;
+  panel('Installed!', '<p>Do Duniya 2 has been added to your device.</p>');
+});
+
+// Offline cache. Service workers require HTTPS or localhost.
+if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
+  addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(() => {}));
+}
+
+// fixed 60 updates/sec so the speed is the same on every screen
+let last = performance.now(), acc = 0;
+function loop(now) {
+  acc += Math.min(now - last, 100); last = now;
+  while (acc >= 1000 / 60) { update(); acc -= 1000 / 60; }
+  draw();
+  requestAnimationFrame(loop);
+}
+requestAnimationFrame(loop);
+</script>
+</body>
+</html>
